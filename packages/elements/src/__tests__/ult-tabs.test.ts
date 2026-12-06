@@ -303,18 +303,17 @@ test('the variant attribute restyles the list, tab, and indicator after connecti
   expect(indicator.className).not.toBe(underline[2]);
 });
 
-test('the selected tab mirrors data-active and recolors against the muted rest', async () => {
+test('the selected tab carries data-selected, the same attribute as React, and recolors against the muted rest', async () => {
   const host = mountTabs();
   await settle();
   const tabA = innerTab(host, 0);
   const tabB = innerTab(host, 1);
-  expect(tabA).toHaveAttribute('data-active');
   expect(tabA).toHaveAttribute('data-selected');
-  expect(tabB).not.toHaveAttribute('data-active');
+  expect(tabB).not.toHaveAttribute('data-selected');
   expect(getComputedStyle(tabA).color).not.toBe(getComputedStyle(tabB).color);
   tabB.click();
-  await vi.waitFor(() => expect(tabB).toHaveAttribute('data-active'));
-  expect(tabA).not.toHaveAttribute('data-active');
+  await vi.waitFor(() => expect(tabB).toHaveAttribute('data-selected'));
+  expect(tabA).not.toHaveAttribute('data-selected');
 });
 
 test('a consumer style keyed off Zag data-selected reaches the tab', async () => {

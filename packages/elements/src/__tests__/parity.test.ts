@@ -104,7 +104,7 @@ const ELEMENTS: ElementParity[] = [
     // data-selected; the element reads Zag's attribute and mirrors Base UI's,
     // so the substitution is declared here rather than renamed in the styles.
     stateMap: {
-      'data-active': 'data-selected',
+      'data-selected': 'data-selected',
       'data-disabled': 'data-disabled',
       'data-orientation': 'data-orientation',
     },
@@ -114,7 +114,7 @@ const ELEMENTS: ElementParity[] = [
     element: elementTooltip,
     react: reactTooltip,
     axes: {},
-    parts: ['arrow', 'popup', 'positioner', 'shortcut'],
+    parts: ['arrow', 'popup', 'shortcut'],
     stateMap: {
       'data-starting-style': 'data-starting-style',
       'data-ending-style': 'data-ending-style',

@@ -8,7 +8,8 @@ import { stylexOptions } from '../../stylex.options.ts';
 
 export default defineConfig({
   plugins: [stylex.vite(stylexOptions({ dev: true })), react()],
-  optimizeDeps: { include: uiOptimizerInclude },
+  // Spike: UI SDK entries are not in the generated list yet.
+  optimizeDeps: { include: [...uiOptimizerInclude, '@ui-sdk/react/tabs', '@ui-sdk/react/tooltip', '@ui-sdk/react/agent'] },
   test: {
     fileParallelism: false,
     setupFiles: ['./src/__tests__/setup.ts'],

@@ -82,19 +82,19 @@ test('ArrowRight moves focus and Enter activates, switching the panel', async ()
   await userEvent.tab();
   await userEvent.keyboard('{ArrowRight}');
   expect(document.activeElement).toBe(themes);
-  expect(themes).not.toHaveAttribute('data-active');
+  expect(themes).not.toHaveAttribute('data-selected');
   await userEvent.keyboard('{Enter}');
-  expect(themes).toHaveAttribute('data-active');
+  expect(themes).toHaveAttribute('data-selected');
   await expect.element(screen.getByRole('tabpanel')).toHaveTextContent('The two themes');
 });
 
-test('data-active recolors the tab', async () => {
+test('data-selected recolors the tab', async () => {
   const screen = await render(<Sample name="docs" />);
   await expect.element(screen.getByRole('tab', { name: 'docs tokens' })).toBeVisible();
   const active = screen.getByRole('tab', { name: 'docs tokens' }).element();
   const inactive = screen.getByRole('tab', { name: 'docs themes' }).element();
-  expect(active).toHaveAttribute('data-active');
-  expect(inactive).not.toHaveAttribute('data-active');
+  expect(active).toHaveAttribute('data-selected');
+  expect(inactive).not.toHaveAttribute('data-selected');
   expect(getComputedStyle(active).color).not.toBe(getComputedStyle(inactive).color);
 });
 

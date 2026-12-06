@@ -1,6 +1,6 @@
 'use client';
 
-import { Tabs as BaseTabs } from '@base-ui/react/tabs';
+import { Tabs as SdkTabs, TabsIndicator as SdkIndicator, TabsList as SdkList, TabsPanel as SdkPanel, TabsTab as SdkTab } from '@ui-sdk/react/tabs';
 import * as stylex from '@stylexjs/stylex';
 import { border, color, easing, font, motion, radius, shadow, space, text } from '@ultima/tokens/tokens.stylex';
 import type { PartProps } from '@ultima/ui/lib/component';
@@ -30,7 +30,7 @@ const styles = stylex.create({
     // takes the disabled ink instead of fading.
     color: {
       default: color['--ult-color-text-muted'],
-      ':is([data-active])': color['--ult-color-text'],
+      ':is([data-selected])': color['--ult-color-text'],
       ':is([data-disabled])': color['--ult-color-text-disabled'],
       [HOVER]: { ':hover:not([data-disabled])': color['--ult-color-text'] },
     },
@@ -59,9 +59,12 @@ const styles = stylex.create({
       outlineOffset: border.focusOffset,
     },
   },
+  // UI SDK leaves the indicator's variables unset until it has measured, and marks the first
+  // placement with data-activation-direction="none" so it does not slide in from the corner.
   indicator: {
     position: 'absolute',
-    transitionDuration: motion['--ult-motion-fast'],
+    visibility: { default: 'hidden', ':is([data-visible])': 'visible' },
+    transitionDuration: { default: motion['--ult-motion-fast'], ':is([data-activation-direction="none"])': '0s' },
     transitionProperty: 'inset-block-start, inset-inline-start, width, height',
     transitionTimingFunction: easing.standard,
   },
@@ -129,34 +132,36 @@ type TabsVariant = keyof typeof lists;
 
 const VariantContext = createContext<TabsVariant>('underline');
 
-type TabsRootProps = PartProps<ComponentProps<typeof BaseTabs.Root>> & { variant?: TabsVariant };
-type TabsListProps = PartProps<ComponentProps<typeof BaseTabs.List>>;
-type TabsTabProps = PartProps<ComponentProps<typeof BaseTabs.Tab>>;
-type TabsIndicatorProps = PartProps<ComponentProps<typeof BaseTabs.Indicator>>;
-type TabsPanelProps = PartProps<ComponentProps<typeof BaseTabs.Panel>>;
+type TabsRootProps = PartProps<ComponentProps<typeof SdkTabs>> & { variant?: TabsVariant };
+type TabsListProps = PartProps<ComponentProps<typeof SdkList>>;
+type TabsTabProps = PartProps<ComponentProps<typeof SdkTab>>;
+type TabsIndicatorProps = PartProps<ComponentProps<typeof SdkIndicator>>;
+type TabsPanelProps = PartProps<ComponentProps<typeof SdkPanel>>;
 
-function Root({ variant = 'underline', style, ...props }: TabsRootProps) {
+// Base UI's tabs activate on Enter or Space by default; UI SDK's follow focus. Manual keeps
+// Ultima's existing behavior until a consumer opts into automatic.
+function Root({ variant = 'underline', activation = 'manual', style, ...props }: TabsRootProps) {
   return (
     <VariantContext value={variant}>
-      <BaseTabs.Root {...props} {...stylex.props(styles.root, style)} />
+      <SdkTabs activation={activation} {...props} {...stylex.props(styles.root, style)} />
     </VariantContext>
   );
 }
 
 function List({ style, ...props }: TabsListProps) {
-  return <BaseTabs.List {...props} {...stylex.props(styles.list, lists[use(VariantContext)], style)} />;
+  return <SdkList {...props} {...stylex.props(styles.list, lists[use(VariantContext)], style)} />;
 }
 
 function Tab({ style, ...props }: TabsTabProps) {
-  return <BaseTabs.Tab {...props} {...stylex.props(styles.tab, tabs[use(VariantContext)], style)} />;
+  return <SdkTab {...props} {...stylex.props(styles.tab, tabs[use(VariantContext)], style)} />;
 }
 
 function Indicator({ style, ...props }: TabsIndicatorProps) {
-  return <BaseTabs.Indicator {...props} {...stylex.props(styles.indicator, indicators[use(VariantContext)], style)} />;
+  return <SdkIndicator {...props} {...stylex.props(styles.indicator, indicators[use(VariantContext)], style)} />;
 }
 
 function Panel({ style, ...props }: TabsPanelProps) {
-  return <BaseTabs.Panel {...props} {...stylex.props(styles.panel, style)} />;
+  return <SdkPanel {...props} {...stylex.props(styles.panel, style)} />;
 }
 
 const Tabs = { Root, List, Tab, Indicator, Panel };
