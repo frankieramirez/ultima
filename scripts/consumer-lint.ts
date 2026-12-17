@@ -80,16 +80,16 @@ export const severity = (value: unknown): number => {
 };
 
 /**
- * ESLint 9 and typescript-eslint 8 are the only verified lines, and the plugin must match the StyleX
- * runtime exactly. Anything else is unverified, never a pass.
+ * ESLint majors 9 and 10 and typescript-eslint 8 are the verified lines, and the plugin must match the
+ * StyleX runtime exactly. Anything else is unverified, never a pass.
  */
 export function combinationProblems(versions: Record<string, string | null | undefined>): string[] {
   const problems: string[] = [];
   const major = (name: string) => Number(versions[name]?.split('.')[0]);
   if (!versions.eslint) problems.push('eslint is not installed');
-  else if (major('eslint') !== VERIFIED_MAJORS.eslint) problems.push(`eslint ${versions.eslint} is unverified; the tested line is ${LINT_PINS.eslint}`);
+  else if (!VERIFIED_MAJORS.eslint.includes(major('eslint'))) problems.push(`eslint ${versions.eslint} is unverified; the tested line is ${LINT_PINS.eslint}`);
   if (!versions['@typescript-eslint/parser']) problems.push('the typescript-eslint parser is not installed');
-  else if (major('@typescript-eslint/parser') !== VERIFIED_MAJORS['@typescript-eslint/parser']) problems.push(`@typescript-eslint/parser ${versions['@typescript-eslint/parser']} is unverified; the tested line is ${LINT_PINS['typescript-eslint']}`);
+  else if (!VERIFIED_MAJORS['@typescript-eslint/parser'].includes(major('@typescript-eslint/parser'))) problems.push(`@typescript-eslint/parser ${versions['@typescript-eslint/parser']} is unverified; the tested line is ${LINT_PINS['typescript-eslint']}`);
   if (!versions['@stylexjs/eslint-plugin']) problems.push('@stylexjs/eslint-plugin is not installed');
   else if (versions['@stylexjs/eslint-plugin'] !== versions['@stylexjs/stylex']) problems.push(`@stylexjs/eslint-plugin ${versions['@stylexjs/eslint-plugin']} differs from @stylexjs/stylex ${versions['@stylexjs/stylex']}`);
   return problems;

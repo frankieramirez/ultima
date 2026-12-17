@@ -201,12 +201,20 @@ describe.each(['vite', 'next-app', 'next-src'] as const)('doctor StyleX lint in 
 });
 
 describe('doctor StyleX lint', () => {
-  it('names ESLint 10 as an unverified combination', async () => {
+  it('keeps ESLint 9 verified beside the tested ESLint 10 line', async () => {
     const root = withLintRecipe('vite');
-    installPackage(root, 'eslint', '10.2.0');
+    installPackage(root, 'eslint', '9.39.5');
+    const { report } = await doctorJson(root);
+    expect(report.lint.state).toBe('detected');
+    expect(report.lint.diagnostics).toEqual([]);
+  });
+
+  it('names an ESLint outside the verified majors as an unverified combination', async () => {
+    const root = withLintRecipe('vite');
+    installPackage(root, 'eslint', '11.0.0');
     const { report } = await doctorJson(root);
     expect(report.lint.state).toBe('unverified');
-    expect(report.lint.diagnostics).toEqual([expect.objectContaining({ ruleId: 'ULT-LINT-003', message: expect.stringContaining('eslint 10.2.0 is an unverified combination; the recipe is tested with 9.39.5') })]);
+    expect(report.lint.diagnostics).toEqual([expect.objectContaining({ ruleId: 'ULT-LINT-003', message: expect.stringContaining('eslint 11.0.0 is an unverified combination; the recipe is tested with 10.17.0') })]);
   });
 
   it('names what it cannot determine about a custom integration', async () => {

@@ -10,8 +10,8 @@ import setupVite from '../../registry/metadata/setup/setup-vite.ts';
 
 const fragment = readFileSync(resolve(LINT_FRAGMENT), 'utf8');
 const install = readFileSync(resolve('apps/docs/src/content/install.mdx'), 'utf8');
-const tested = { eslint: '9.39.5', '@typescript-eslint/parser': '8.71.1', '@stylexjs/eslint-plugin': '0.19.2', '@stylexjs/stylex': '0.19.2' };
-const probe = (path: string, validStyles: unknown = [2, { allowOuterPseudoAndMedia: true }]) => ({ path, ignored: false, parser: 'typescript-eslint/parser@8.71.1', rules: { '@stylexjs/valid-styles': validStyles } });
+const tested = { eslint: '10.17.0', '@typescript-eslint/parser': '8.76.0', '@stylexjs/eslint-plugin': '0.19.2', '@stylexjs/stylex': '0.19.2' };
+const probe = (path: string, validStyles: unknown = [2, { allowOuterPseudoAndMedia: true }]) => ({ path, ignored: false, parser: 'typescript-eslint/parser@8.76.0', rules: { '@stylexjs/valid-styles': validStyles } });
 
 test('the hosted fragment registers the plugin with the supplied severities and nothing else', async () => {
   const stub = fragment.replace("import stylex from '@stylexjs/eslint-plugin';", 'const stylex = { stub: true };');
@@ -51,12 +51,13 @@ test('the proof reads broken setups as incomplete or failed, never passed', () =
   assert.equal(lintVerdict(1, required, tested).verdict, 'failed');
   assert.equal(lintVerdict(2, required, tested).verdict, 'incomplete');
   assert.equal(lintVerdict(null, required, tested).verdict, 'incomplete');
-  assert.match(lintVerdict(2, required, tested, 'Oops! Something went wrong! :(\n\nESLint: 9.39.5\n\nError: Cannot find package \'@stylexjs/eslint-plugin\'').reasons[0]!, /Cannot find package/);
+  assert.match(lintVerdict(2, required, tested, 'Oops! Something went wrong! :(\n\nESLint: 10.17.0\n\nError: Cannot find package \'@stylexjs/eslint-plugin\'').reasons[0]!, /Cannot find package/);
   assert.equal(lintVerdict(0, [{ ...required[0]!, ignored: true }], tested).verdict, 'incomplete');
   assert.equal(lintVerdict(0, [{ ...required[0]!, parser: 'espree' }], tested).verdict, 'incomplete');
   assert.equal(lintVerdict(0, [probe('src/App.tsx', [0])], tested).verdict, 'failed');
   assert.equal(lintVerdict(0, [probe('src/App.tsx', 'warn')], tested).verdict, 'failed');
-  assert.equal(lintVerdict(0, required, { ...tested, eslint: '10.12.0' }).verdict, 'incomplete');
+  assert.equal(lintVerdict(0, required, { ...tested, eslint: '9.39.5' }).verdict, 'passed');
+  assert.equal(lintVerdict(0, required, { ...tested, eslint: '11.0.0' }).verdict, 'incomplete');
   assert.equal(lintVerdict(0, required, { ...tested, eslint: '8.57.1' }).verdict, 'incomplete');
   assert.equal(lintVerdict(0, required, { ...tested, '@stylexjs/eslint-plugin': '0.18.3' }).verdict, 'incomplete');
   assert.equal(lintVerdict(0, required, { ...tested, '@stylexjs/eslint-plugin': null }).verdict, 'incomplete');

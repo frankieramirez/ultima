@@ -11,9 +11,9 @@ import type { Target } from './doctor.ts';
 import { compareVersions, position, resolveInstalledVersion } from './setup.ts';
 
 /** The combination every installed lint fixture passed: docs/spec/consumer-lint.md, Compatibility and ownership. */
-export const LINT_PINS = { eslint: '9.39.5', 'typescript-eslint': '8.71.1', '@stylexjs/eslint-plugin': '0.19.2' } as const;
-/** ESLint and its TypeScript parser are verified by major line; the plugin must match the installed `@stylexjs/stylex` exactly. */
-export const VERIFIED_MAJORS = { eslint: 9, '@typescript-eslint/parser': 8 } as const;
+export const LINT_PINS = { eslint: '10.17.0', 'typescript-eslint': '8.76.0', '@stylexjs/eslint-plugin': '0.19.2' } as const;
+/** ESLint majors 9 and 10 and the TypeScript parser's major 8 are verified lines; the plugin must match the installed `@stylexjs/stylex` exactly. */
+export const VERIFIED_MAJORS: { eslint: readonly number[]; '@typescript-eslint/parser': readonly number[] } = { eslint: [9, 10], '@typescript-eslint/parser': [8] };
 /** typescript-eslint 8 peers on TypeScript below 6.1, and create-vite 9.3 scaffolds TypeScript 7, so a fresh install holds TypeScript at 6.0. */
 export const LINT_TYPESCRIPT = '~6.0';
 
@@ -101,11 +101,11 @@ export function doctorLint(root: string, target: Target | null): LintReport {
   }
   if (!versions.eslint) {
     advise('ULT-LINT-002', 'package.json', `${config} exists, but eslint does not resolve from the project root, so lint cannot run.`, `Run \`npm install -D --save-exact ${pinned('eslint')}\`, or your package manager's equivalent.`);
-  } else if (major(versions.eslint) !== VERIFIED_MAJORS.eslint) {
+  } else if (!VERIFIED_MAJORS.eslint.includes(major(versions.eslint))) {
     advise('ULT-LINT-003', 'package.json', `eslint ${versions.eslint} is an unverified combination; the recipe is tested with ${LINT_PINS.eslint}. Doctor never changes dependencies.`, `Keep your version and confirm the effective config with the commands below, or install ${pinned('eslint')}.`);
   }
   const parser = versions['@typescript-eslint/parser'];
-  if (parser && major(parser) !== VERIFIED_MAJORS['@typescript-eslint/parser']) {
+  if (parser && !VERIFIED_MAJORS['@typescript-eslint/parser'].includes(major(parser))) {
     advise('ULT-LINT-003', 'package.json', `@typescript-eslint/parser ${parser} is an unverified combination; the recipe is tested with typescript-eslint ${LINT_PINS['typescript-eslint']}.`, `Keep your version and confirm the effective config with the commands below, or install ${pinned('typescript-eslint')}.`);
   }
   if (!flat) return report('unverified', 'The ESLint config is not a flat config doctor can read; effective configuration is unverified.', config);
