@@ -94,3 +94,12 @@ test('lint snapshots must agree with their case, keep every command log and run 
   assert.deepEqual(lintSnapshotProblems({ id: compile, failures: [], commands: [{ ...command, network: 'allowed', log: 'compile.0.log' }] }, { ...row, id: compile }, exists), []);
   assert.ok(lintSnapshotProblems(null, row, exists).length);
 });
+
+test('both setup items pin every StyleX package to the version the lint plugin is tested with', () => {
+  const plugin = LINT_PINS['@stylexjs/eslint-plugin'];
+  for (const item of [setupVite, setupNext]) {
+    const stylex = [...item.dependencies, ...(item.devDependencies ?? [])].filter((dep) => dep.startsWith('@stylexjs/'));
+    assert.ok(stylex.length > 0, `${item.id} installs StyleX`);
+    for (const dep of stylex) assert.equal(dep.slice(dep.lastIndexOf('@') + 1), plugin, `${item.id} pins ${dep} to ${plugin}`);
+  }
+});

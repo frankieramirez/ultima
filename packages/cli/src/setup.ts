@@ -66,6 +66,12 @@ function filePresent(path: string, context: StepContext): Diagnostic[] {
   ];
 }
 
+/** A setup item may pin a dependency (`@stylexjs/stylex@0.19.1`); package.json keys it by name alone. */
+function packageName(specifier: string): string {
+  const at = specifier.indexOf('@', 1);
+  return at === -1 ? specifier : specifier.slice(0, at);
+}
+
 function dependenciesDeclared(context: StepContext): Diagnostic[] {
   const file = 'package.json';
   let json: { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
@@ -87,7 +93,7 @@ function dependenciesDeclared(context: StepContext): Diagnostic[] {
     ...context.dependencies.map((name) => [name, ''] as const),
     ...context.devDependencies.map((name) => [name, '-D '] as const),
   ]
-    .filter(([name]) => !declared.has(name))
+    .filter(([specifier]) => !declared.has(packageName(specifier)))
     .map(([name, flag]) =>
       finding(context, {
         ruleId: 'ULT-SETUP-011',
