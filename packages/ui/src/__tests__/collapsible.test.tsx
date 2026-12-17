@@ -191,7 +191,7 @@ test('the motion token stays non-zero under reduced motion so the transition sti
   await render(<Sample />);
   const declarations: string[] = [];
 
-  for (const sheet of Array.from(document.styleSheets)) {
+  for (const sheet of Array.from(document.styleSheets).filter((sheet) => !sheet.disabled)) {
     let rules: CSSRuleList;
     try {
       rules = sheet.cssRules;
@@ -210,7 +210,7 @@ test('the motion token stays non-zero under reduced motion so the transition sti
 function panelRules(state: string) {
   const found: CSSStyleRule[] = [];
 
-  for (const sheet of Array.from(document.styleSheets)) {
+  for (const sheet of Array.from(document.styleSheets).filter((sheet) => !sheet.disabled)) {
     let rules: CSSRuleList;
     try {
       rules = sheet.cssRules;

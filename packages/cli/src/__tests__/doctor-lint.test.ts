@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Diagnostic } from '../diagnostic.ts';
 import { LINT_PINS, LINT_TYPESCRIPT, type LintReport } from '../lint.ts';
+import { RECIPES } from '../recipe.ts';
 import { run } from '../run.ts';
 import { edit, project, smoke, snapshot, write } from './fixtures.ts';
 
@@ -263,4 +264,13 @@ describe('doctor StyleX lint', () => {
     expect(report.lint.state).toBe('not-configured');
     expect(report.diagnostics.some(({ ruleId }) => ruleId.startsWith('ULT-LINT'))).toBe(false);
   });
+});
+
+it('init pins every StyleX package to the version the lint plugin is tested with', () => {
+  const plugin = LINT_PINS['@stylexjs/eslint-plugin'];
+  for (const recipe of RECIPES) {
+    const stylex = Object.entries({ ...recipe.dependencies, ...recipe.devDependencies }).filter(([name]) => name.startsWith('@stylexjs/'));
+    expect(stylex.length).toBeGreaterThan(0);
+    for (const [name, version] of stylex) expect(`${name}@${version}`).toBe(`${name}@${plugin}`);
+  }
 });

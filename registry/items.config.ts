@@ -435,11 +435,11 @@ export const setupItems = {
     "title": "Ultima setup for Next.js App Router",
     "description": "components.json, babel.config.js, postcss.config.js, and the @stylex; stylesheet. Universal item: installs without Tailwind and without an existing components.json.",
     "dependencies": [
-      "@stylexjs/stylex@0.19.1"
+      "@stylexjs/stylex"
     ],
     "devDependencies": [
-      "@stylexjs/babel-plugin@0.19.1",
-      "@stylexjs/postcss-plugin@0.19.1",
+      "@stylexjs/babel-plugin",
+      "@stylexjs/postcss-plugin",
       "typescript"
     ],
     "handSteps": [
@@ -542,10 +542,10 @@ export const setupItems = {
     "title": "Ultima setup for Vite",
     "description": "components.json and ultima.vite.ts, the StyleX plugin preconfigured. Universal item: installs without Tailwind and without an existing components.json.",
     "dependencies": [
-      "@stylexjs/stylex@0.19.1"
+      "@stylexjs/stylex"
     ],
     "devDependencies": [
-      "@stylexjs/unplugin@0.19.1",
+      "@stylexjs/unplugin",
       "unplugin"
     ],
     "handSteps": [

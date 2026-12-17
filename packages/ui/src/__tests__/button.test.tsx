@@ -58,7 +58,7 @@ function rulesFor(element: Element, test: (rule: CSSStyleRule, media: string | n
       if (rule instanceof CSSLayerBlockRule) return visit(rule.cssRules, media);
       return rule instanceof CSSStyleRule && classes.some((name) => rule.selectorText.includes(name)) && test(rule, media);
     });
-  return [...document.styleSheets].some((sheet) => visit(sheet.cssRules, null));
+  return [...document.styleSheets].filter((sheet) => !sheet.disabled).some((sheet) => visit(sheet.cssRules, null));
 }
 
 test('disabled prevents activation and takes the muted fill and ink instead of fading', async () => {

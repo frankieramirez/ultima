@@ -20,6 +20,6 @@ export function hoversOnlyWhereHover(element: Element): boolean {
       }
     }
   };
-  for (const sheet of document.styleSheets) visit(sheet.cssRules, null);
+  for (const sheet of [...document.styleSheets].filter((sheet) => !sheet.disabled)) visit(sheet.cssRules, null);
   return found.gated && !found.bare;
 }
