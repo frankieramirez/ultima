@@ -21,7 +21,7 @@ export function reducedMotionRules(property: string): CSSStyleRule[] {
     }
   }
 
-  for (const sheet of Array.from(document.styleSheets)) {
+  for (const sheet of Array.from(document.styleSheets).filter((sheet) => !sheet.disabled)) {
     try {
       walk(sheet.cssRules, false);
     } catch {

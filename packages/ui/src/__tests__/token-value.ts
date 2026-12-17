@@ -28,6 +28,6 @@ export function declaredValues(element: Element, property: string): string[] {
       }
     }
   };
-  for (const sheet of Array.from(document.styleSheets)) visit(sheet.cssRules);
+  for (const sheet of Array.from(document.styleSheets).filter((sheet) => !sheet.disabled)) visit(sheet.cssRules);
   return values;
 }

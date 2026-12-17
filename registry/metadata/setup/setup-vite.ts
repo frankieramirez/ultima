@@ -10,8 +10,8 @@ export default {
     { path: 'components.json', type: 'registry:file', target: '~/components.json' },
     { path: 'ultima.vite.ts', type: 'registry:file', target: '~/ultima.vite.ts' },
   ],
-  dependencies: ['@stylexjs/stylex@0.19.1'],
-  devDependencies: ['@stylexjs/unplugin@0.19.1', 'unplugin'],
+  dependencies: ['@stylexjs/stylex'],
+  devDependencies: ['@stylexjs/unplugin', 'unplugin'],
   handSteps: [
     {
       prose: 'Add `"paths": { "@/*": ["./src/*"] }` to tsconfig.json and tsconfig.app.json. Without it the CLI writes files into a literal ./@/ directory.',

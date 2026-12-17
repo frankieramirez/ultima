@@ -11,7 +11,7 @@ import type { Target } from './doctor.ts';
 import { compareVersions, position, resolveInstalledVersion } from './setup.ts';
 
 /** The combination every installed lint fixture passed: docs/spec/consumer-lint.md, Compatibility and ownership. */
-export const LINT_PINS = { eslint: '9.39.5', 'typescript-eslint': '8.71.1', '@stylexjs/eslint-plugin': '0.19.1' } as const;
+export const LINT_PINS = { eslint: '9.39.5', 'typescript-eslint': '8.71.1', '@stylexjs/eslint-plugin': '0.19.2' } as const;
 /** ESLint and its TypeScript parser are verified by major line; the plugin must match the installed `@stylexjs/stylex` exactly. */
 export const VERIFIED_MAJORS = { eslint: 9, '@typescript-eslint/parser': 8 } as const;
 /** typescript-eslint 8 peers on TypeScript below 6.1, and create-vite 9.3 scaffolds TypeScript 7, so a fresh install holds TypeScript at 6.0. */

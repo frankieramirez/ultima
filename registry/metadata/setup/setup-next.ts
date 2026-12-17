@@ -12,8 +12,8 @@ export default {
     { path: 'components.json', type: 'registry:file', target: '~/components.json' },
     { path: 'postcss.config.js', type: 'registry:file', target: '~/postcss.config.js' },
   ],
-  dependencies: ['@stylexjs/stylex@0.19.1'],
-  devDependencies: ['@stylexjs/babel-plugin@0.19.1', '@stylexjs/postcss-plugin@0.19.1', 'typescript'],
+  dependencies: ['@stylexjs/stylex'],
+  devDependencies: ['@stylexjs/babel-plugin', '@stylexjs/postcss-plugin', 'typescript'],
   handSteps: [
     {
       prose: "Import './ultima.css' from app/layout.tsx. For src/app, move app/ultima.css into src/app/ first and import it from src/app/layout.tsx. The compiler reads aliases from tsconfig.json.",

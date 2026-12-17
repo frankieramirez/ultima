@@ -350,7 +350,7 @@ function styleRules(): CSSStyleRule[] {
     [...rules].flatMap((rule) =>
       rule instanceof CSSStyleRule ? [rule] : rule instanceof CSSGroupingRule ? walk(rule.cssRules) : [],
     );
-  return [...document.styleSheets].flatMap((sheet) => walk(sheet.cssRules));
+  return [...document.styleSheets].filter((sheet) => !sheet.disabled).flatMap((sheet) => walk(sheet.cssRules));
 }
 
 function declares(element: Element, property: string): string[] {
