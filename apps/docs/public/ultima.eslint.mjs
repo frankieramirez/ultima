@@ -1,7 +1,7 @@
-// Ultima's StyleX lint fragment for an ESLint 9 flat config: https://ultima.systems/install#stylex-lint
+// Ultima's StyleX lint fragment for an ESLint 9 or 10 flat config: https://ultima.systems/install#stylex-lint
 // Save it beside eslint.config.mjs; you own it from then on. Append `ultimaStylex` to your config array
 // after your framework's configuration, and put your own overrides after it.
-// Tested with eslint 9.39.5, typescript-eslint 8.71.1 and @stylexjs/eslint-plugin 0.19.2.
+// Tested with eslint 10.17.0, typescript-eslint 8.76.0 and @stylexjs/eslint-plugin 0.19.2.
 import stylex from '@stylexjs/eslint-plugin';
 
 export const ultimaStylex = {
